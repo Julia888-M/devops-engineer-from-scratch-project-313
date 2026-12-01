@@ -1,28 +1,57 @@
-# Деплой приложения на PaaS (Devops)
+# Деплой приложения на PaaS (DevOps)
 
-[![hexlet-check](https://github.com/Julia888-M/devops-engineer-from-scratch-project-313/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/Julia888-M/devops-engineer-from-scratch-project-313/actions)
+[![hexlet-check](https://github.com)](https://github.com)
+[![CI](https://github.com)](https://github.com)
 
-Создайте и задеплойте веб-приложение, подключите базу данных и настройте мониторинг ошибок
+Создайте и задеплойте веб-приложение, подключите базу данных и настройте мониторинг ошибок.
 
-Учебный проект Хекслета: https://ru.hexlet.io/programs/devops-engineer-from-scratch
-
+Учебный проект Хекслета: [DevOps-инженер с нуля](https://ru.hexlet.io/programs/devops-engineer-from-scratch)
 
 ## Стек
 
-- Python
+* Python 3.14
+* FastAPI & Uvicorn
+* `uv`
+* Pytest & Ruff
 
-## Установка
+## Установка и запуск
 
-<!-- Опишите установку: клонирование, зависимости, переменные окружения -->
+1. Клонируйте репозиторий и перейдите в директорию проекта:
+   ```bash
+   git clone https://github.com/Julia888-M/devops-engineer-from-scratch-project-313.git
+   cd devops-engineer-from-scratch-project-313
+   ```
+
+2. Установите зависимости:
+   ```bash
+   uv sync
+   ```
+
+3. Запустите сервер на порту 8080:
+   ```bash
+   make run
+   ```
+
+## Проверка работы
+
+После запуска приложение будет доступно по адресу `http://localhost:8080`.
+Проверить работоспособность можно через эндпоинт `/ping`:
 
 ```bash
-git clone https://github.com/Julia888-M/devops-engineer-from-scratch-project-313.git
-cd devops-engineer-from-scratch-project-313
+curl http://localhost:8080/ping
+# Ожидаемый ответ: pong
 ```
 
-## Использование
+### Тесты и линтер
 
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
+Запустить проверку кода линтером и автотесты можно командой:
+```bash
+make check
+```
+
+## Пример запуска
+
+[![asciicast](https://asciinema.org)](https://asciinema.org/a/1vdzKfpzaEqUtTDK)
 
 ---
 
@@ -30,9 +59,5 @@ cd devops-engineer-from-scratch-project-313
 <summary>Автоматические тесты Хекслета</summary>
 
 Тесты запускаются на каждый коммит. За запуск отвечает файл `.github/workflows/hexlet-check.yml` — не удаляйте и не переименовывайте ни его, ни репозиторий.
-
 </details>
 
-## О Хекслете
-
-[Хекслет](https://ru.hexlet.io/) — школа программирования: авторские программы обучения с практикой, поддержкой наставников и реальными проектами, которые остаются в резюме. Этот репозиторий — один из таких проектов.
