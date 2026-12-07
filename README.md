@@ -61,3 +61,7 @@ make check
 Тесты запускаются на каждый коммит. За запуск отвечает файл `.github/workflows/hexlet-check.yml` — не удаляйте и не переименовывайте ни его, ни репозиторий.
 </details>
 
+#screenshot bugsink
+
+<img width="1514" height="1296" alt="Screenshot 2026-12-07 at 16 31 16" src="https://github.com/user-attachments/assets/b6b2bc13-9545-4650-a899-b33a7a95e69e" />
+
