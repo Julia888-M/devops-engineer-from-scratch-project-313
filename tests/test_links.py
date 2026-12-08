@@ -81,7 +81,10 @@ def test_crud_and_redirect(client: TestClient):
 
 def test_errors(client: TestClient):
     # Невалидный URL -> 422
-    bad = client.post("/api/links", json={"original_url": "not-a-url", "short_name": "bad"})
+    bad = client.post(
+        "/api/links",
+        json={"original_url": "not-a-url", "short_name": "bad"},
+    )
     assert bad.status_code == 422
     assert "detail" in bad.json()
 
@@ -89,3 +92,43 @@ def test_errors(client: TestClient):
     assert client.get("/api/links/999").status_code == 404
     assert client.delete("/api/links/999").status_code == 404
     assert client.get("/r/unknown", follow_redirects=False).status_code == 404
+
+
+def test_pagination(client: TestClient):
+    for i in range(1, 13):
+        res = client.post(
+            "/api/links",
+            json={
+                "original_url": f"https://example.com/{i}",
+                "short_name": f"link-{i}",
+            },
+        )
+        assert res.status_code == 201
+
+    # Первые 10 записей: range=[0,10]
+    res1 = client.get("/api/links?range=[0,10]")
+    assert res1.status_code == 200
+    assert res1.headers["content-range"] == "links 0-10/12"
+    data1 = res1.json()
+    assert len(data1) == 10
+    assert data1[0]["short_name"] == "link-1"
+    assert data1[-1]["short_name"] == "link-10"
+
+    # Пропуск 5 записей, получение следующих 5: range=[5, 10]
+    res2 = client.get("/api/links?range=[5, 10]")
+    assert res2.status_code == 200
+    assert res2.headers["content-range"] == "links 5-10/12"
+    data2 = res2.json()
+    assert len(data2) == 5
+    assert data2[0]["short_name"] == "link-6"
+    assert data2[-1]["short_name"] == "link-10"
+
+    # Хвост списка за пределами total: range=[10, 20]
+    res3 = client.get("/api/links?range=[10, 20]")
+    assert res3.status_code == 200
+    assert res3.headers["content-range"] == "links 10-12/12"
+    assert len(res3.json()) == 2
+
+    # Невалидный параметр range -> 422
+    bad_range = client.get("/api/links?range=invalid")
+    assert bad_range.status_code == 422

@@ -1,5 +1,6 @@
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
+
 from pydantic import HttpUrl
 from sqlmodel import Field, SQLModel
 
@@ -12,7 +13,7 @@ class LinkBase(SQLModel):
 class Link(LinkBase, table=True):
     id: int | None = Field(default=None, primary_key=True)
     created_at: datetime = Field(
-        default_factory=lambda: datetime.now(timezone.utc),
+        default_factory=lambda: datetime.now(UTC),
         nullable=False,
     )
 
